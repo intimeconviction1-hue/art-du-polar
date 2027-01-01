@@ -1,0 +1,40 @@
+---
+import Base from '../layouts/Base.astro';
+import pistes from '../data/fichier.json';
+import { TIROIRS } from '../lib/liens.js';
+const cats = Object.entries(TIROIRS).map(([k, n]) => [k, n, pistes.filter((p) => p.c === k)]).filter(([, , l]) => l.length);
+---
+<Base titre={`Le fichier : ${pistes.length} pistes sur le polar | L’Art du Polar`} description="Articles, études, podcasts, listes et fiches d’auteurs : les lectures de David Castel sur le polar, triées en tiroirs et prêtes à fouiller." classe="page-fichier">
+  <section class="page-tete"><h1>Le fichier</h1><p>{pistes.length} liens gardés au fil des années, triés en {cats.length} tiroirs. Beaucoup viennent de CrimeReads et sont en anglais.</p></section>
+  <form class="recherche" role="search" onsubmit="return false">
+    <label for="q" class="sr">Chercher dans le fichier</label><input id="q" type="search" placeholder="Simenon, mafia, Islande, braquage…" />
+    <label class="case"><input type="checkbox" id="fr" /> En français seulement</label>
+    <button type="button" class="lien" id="hasard">Tirer une fiche au hasard</button>
+    <p class="compte" role="status"></p>
+  </form>
+  <div class="armoire">
+    <nav class="onglets" aria-label="Tiroirs"><button type="button" data-c="" aria-pressed="true">Tous les tiroirs <i>{pistes.length}</i></button>{cats.map(([k, n, l]) => <button type="button" data-c={k} aria-pressed="false">{n} <i>{l.length}</i></button>)}</nav>
+    <div class="fiches">
+      {cats.map(([k, n, l]) => <section data-c={k}><h2>{n}</h2><ul>{l.map((p) => <li data-en={p.en ? '' : undefined}><a href={p.u} target="_blank" rel="noopener">{p.t}</a><span>{p.h}{p.en && ', en anglais'}</span></li>)}</ul></section>)}
+      <p class="vide" hidden>Aucune fiche à ce nom. Essayez un auteur, un pays ou un type de crime.</p>
+    </div>
+  </div>
+  <script>
+    const $ = (s: string) => document.querySelector(s) as HTMLElement, q = $('#q') as HTMLInputElement, fr = $('#fr') as HTMLInputElement;
+    const nu = (s: string) => s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '');
+    const secs = [...document.querySelectorAll<HTMLElement>('.fiches section')], bts = [...document.querySelectorAll<HTMLButtonElement>('.onglets button')];
+    const lis = secs.flatMap((s) => [...s.querySelectorAll<HTMLElement>('li')].map((li) => ({ li, s, t: nu(li.textContent + ' ' + s.querySelector('h2')!.textContent), en: li.hasAttribute('data-en') })));
+    let c = new URLSearchParams(location.search).get('tiroir') || ''; if (!bts.some((b) => b.dataset.c === c)) c = '';
+    function filtrer() {
+      const mots = nu(q.value).split(/\s+/).filter(Boolean); let n = 0; const vus = new Set();
+      for (const f of lis) { const ok = (!c || f.s.dataset.c === c) && !(fr.checked && f.en) && mots.every((m) => f.t.includes(m)); f.li.hidden = !ok; if (ok) { n++; vus.add(f.s); } }
+      secs.forEach((s) => { s.hidden = !vus.has(s); }); bts.forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.c === c)));
+      $('.compte').textContent = n === 1 ? '1 fiche' : `${n} fiches`; $('.vide').hidden = n > 0;
+    }
+    // Rien dans ce tiroir ? On cherche dans tout le meuble.
+    q.addEventListener('input', () => { filtrer(); if (c && q.value.trim() && !$('.vide').hidden) { c = ''; history.replaceState(null, '', location.pathname); filtrer(); } }); fr.addEventListener('change', filtrer);
+    bts.forEach((b) => b.addEventListener('click', () => { c = b.dataset.c!; history.replaceState(null, '', c ? `?tiroir=${c}` : location.pathname); filtrer(); }));
+    $('#hasard').addEventListener('click', () => { const v = lis.filter((f) => !f.li.hidden); if (!v.length) return; document.querySelector('.tiree')?.classList.remove('tiree'); const f = v[Math.floor(Math.random() * v.length)].li; f.classList.add('tiree'); f.scrollIntoView({ block: 'center', behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' }); f.querySelector('a')!.focus({ preventScroll: true }); });
+    filtrer();
+  </script>
+</Base>

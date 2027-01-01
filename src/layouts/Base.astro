@@ -1,0 +1,62 @@
+---
+import '@fontsource/dela-gothic-one/latin-400.css';
+import '@fontsource/spectral/latin-400.css';
+import '@fontsource/spectral/latin-400-italic.css';
+import '@fontsource/spectral/latin-600.css';
+import '@fontsource/courier-prime/latin-400.css';
+import '@fontsource/courier-prime/latin-700.css';
+import '@fontsource/tilt-neon/latin-400.css';
+import '../styles/site.css';
+import { lien } from '../lib/liens.js';
+import pistes from '../data/fichier.json';
+const { titre, description, image = '/partage.jpg', classe = '', type = 'website', date } = Astro.props;
+const url = new URL(Astro.url.pathname, Astro.site), img = new URL(lien(image), Astro.site);
+---
+<!doctype html>
+<html lang="fr">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{titre}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={url} />
+    <meta property="og:type" content={type} /><meta property="og:site_name" content="L’Art du Polar" /><meta property="og:locale" content="fr_FR" />
+    <meta property="og:title" content={titre} /><meta property="og:description" content={description} /><meta property="og:url" content={url} /><meta property="og:image" content={img} />
+    <meta name="twitter:card" content="summary_large_image" />
+    {date && <meta property="article:published_time" content={date} />}
+    <meta name="theme-color" content="#0b1a1f" />
+    <link rel="icon" type="image/svg+xml" href={lien('/icone.svg')} />
+    <link rel="alternate" type="application/rss+xml" title="L’Art du Polar" href={lien('/rss.xml')} />
+  </head>
+  <body class={classe}>
+    <a class="evite" href="#contenu">Aller au contenu</a>
+    <header class="entete">
+      <a class="marque" href={lien('/')}>L’Art du Polar</a>
+      <nav aria-label="Navigation principale">
+        <a href={lien('/collection/')}>Collection</a>
+        <a href={lien('/#affaire')}>L’affaire<span class="grand"> du jour</span></a>
+        <a href={lien('/#machine')}>La machine<span class="grand"> à titres</span></a>
+        <a href={lien('/fichier/')}>Le fichier</a>
+      </nav>
+    </header>
+    <main id="contenu"><slot /></main>
+    <footer class="pied">
+      <p class="pied-mot">Éteignez en sortant.</p>
+      <div class="pied-cols">
+        <p><strong>L’Art du Polar</strong><br />Écrit par David Castel. Romans noirs, films de procès, vrais crimes et faux coupables.</p>
+        <ul>
+          <li><a href={lien('/collection/')}>Toute la collection</a></li>
+          <li><a href={lien('/fichier/')}>Le fichier des {pistes.length} pistes</a></li>
+          <li><a href={lien('/rss.xml')}>Flux RSS</a></li>
+          <li><a href={lien('/?intro')}>Revoir l’intro</a></li>
+        </ul>
+        <div><p>Les confrères d’en face, qu’on salue :</p>
+        <ul>
+          <li><a href="https://www.bepolar.fr/">BePolar</a></li>
+          <li><a href="https://crimereads.com/">CrimeReads</a></li>
+          <li><a href="https://polars.pourpres.net/">Polars Pourpres</a></li>
+        </ul></div>
+      </div>
+    </footer>
+  </body>
+</html>

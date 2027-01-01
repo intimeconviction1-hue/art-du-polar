@@ -1,0 +1,15 @@
+---
+import { PALETTES, SCENES, caler } from '../lib/scenes.js';
+import { lien } from '../lib/liens.js';
+const { a, charge = 'lazy' } = Astro.props;
+const p = PALETTES[a.palette];
+---
+<span class="couv" style={`--f:${p.f};--e:${p.encre};--t:${caler(a.couv)}cqw`}>
+  <span class="couv-art">
+    {a.image
+      ? <img src={lien(`/couv/${a.slug}.webp`)} alt="" width="560" height="718" loading={charge} decoding="async" />
+      : <svg viewBox="0 0 100 128" preserveAspectRatio="xMidYMid slice" aria-hidden="true" set:html={SCENES[a.scene](p)} />}
+  </span>
+  <span class="couv-no">{a.n}</span>
+  <span class="couv-bas"><span class="couv-titre">{a.couv}</span><span class="couv-auteur">{a.auteur}</span></span>
+</span>

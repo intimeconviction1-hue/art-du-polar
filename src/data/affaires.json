@@ -1,0 +1,551 @@
+[
+ {
+  "t": "Le Nom de la rose",
+  "a": "Umberto Eco, 1980",
+  "x": [],
+  "i": [
+   "On meurt beaucoup autour d’un livre.",
+   "L’enquêteur vient de Baskerville, et ce n’est pas un hasard.",
+   "Nous sommes en 1327.",
+   "La bibliothèque est un labyrinthe.",
+   "Au cinéma, Sean Connery porte la bure."
+  ]
+ },
+ {
+  "t": "Ils étaient dix",
+  "a": "Agatha Christie, 1939",
+  "x": [
+   "Dix petits nègres"
+  ],
+  "i": [
+   "Des invités qui ne se connaissent pas.",
+   "Une voix enregistrée accuse chacun d’un crime.",
+   "Une comptine annonce la suite.",
+   "Des figurines disparaissent une à une.",
+   "Le livre a changé de titre en français en 2020."
+  ]
+ },
+ {
+  "t": "Fenêtre sur cour",
+  "a": "Alfred Hitchcock, 1954",
+  "x": [
+   "Rear Window"
+  ],
+  "i": [
+   "Le héros ne peut pas bouger.",
+   "Il s’ennuie et regarde les voisins.",
+   "L’un d’eux sort plusieurs fois, la nuit, avec sa valise.",
+   "Grace Kelly passe par l’échelle de secours.",
+   "James Stewart a la jambe dans le plâtre."
+  ]
+ },
+ {
+  "t": "Le Grand Sommeil",
+  "a": "Raymond Chandler, 1939",
+  "x": [
+   "The Big Sleep"
+  ],
+  "i": [
+   "Un vieux général reçoit dans une serre étouffante.",
+   "Il a deux filles, et beaucoup d’ennuis.",
+   "On fait chanter une famille riche de Los Angeles.",
+   "Bogart et Bacall l’ont joué à l’écran.",
+   "C’est le premier roman où enquête Philip Marlowe."
+  ]
+ },
+ {
+  "t": "Nada",
+  "a": "Jean-Patrick Manchette, 1972",
+  "x": [],
+  "i": [
+   "Un petit groupe enlève un ambassadeur.",
+   "Aucun n’est vraiment du métier.",
+   "La police ne tient pas à négocier.",
+   "Claude Chabrol en a tiré un film.",
+   "Quatre lettres, et rien."
+  ]
+ },
+ {
+  "t": "Arsène Lupin, gentleman-cambrioleur",
+  "a": "Maurice Leblanc, 1907",
+  "x": [
+   "Arsene Lupin"
+  ],
+  "i": [
+   "La première aventure se passe sur un paquebot.",
+   "Le héros se fait arrêter dès la première histoire.",
+   "Il lui arrive de laisser sa carte.",
+   "Il s’évade comme d’autres prennent le train.",
+   "Un haut-de-forme et un monocle."
+  ]
+ },
+ {
+  "t": "Le Chien des Baskerville",
+  "a": "Arthur Conan Doyle, 1902",
+  "x": [
+   "Le Chien des Baskervilles"
+  ],
+  "i": [
+   "Une vieille malédiction pèse sur une famille.",
+   "Une chaussure disparaît dans un hôtel de Londres.",
+   "La lande du Devon, la nuit.",
+   "Watson se croit seul sur place.",
+   "La bête brille dans le noir."
+  ]
+ },
+ {
+  "t": "Douze hommes en colère",
+  "a": "Sidney Lumet, 1957",
+  "x": [
+   "12 hommes en colère"
+  ],
+  "i": [
+   "Presque tout se passe dans une seule pièce.",
+   "Il fait une chaleur terrible.",
+   "Un couteau à cran d’arrêt est planté dans la table.",
+   "Au premier vote : onze contre un.",
+   "Henry Fonda porte un costume clair."
+  ]
+ },
+ {
+  "t": "Assurance sur la mort",
+  "a": "Billy Wilder, 1944",
+  "x": [
+   "Double Indemnity"
+  ],
+  "i": [
+   "Le coupable raconte tout dès le début, dans un dictaphone.",
+   "Une femme, son mari, un contrat.",
+   "Un bracelet de cheville fait beaucoup de dégâts.",
+   "La prime double si l’accident a lieu en train.",
+   "Barbara Stanwyck et Fred MacMurray."
+  ]
+ },
+ {
+  "t": "Double assassinat dans la rue Morgue",
+  "a": "Edgar Allan Poe, 1841",
+  "x": [
+   "Rue Morgue"
+  ],
+  "i": [
+   "Deux femmes tuées dans une pièce fermée.",
+   "Les témoins ne s’accordent pas sur la langue entendue.",
+   "Paris, au XIXe siècle.",
+   "Le coupable n’est pas tout à fait un homme.",
+   "Le chevalier Dupin y invente le métier de détective."
+  ]
+ },
+ {
+  "t": "Pietr-le-Letton",
+  "a": "Georges Simenon, 1931",
+  "x": [
+   "Pietr le letton"
+  ],
+  "i": [
+   "Un escroc international arrive par le train.",
+   "Un cadavre lui ressemble trait pour trait.",
+   "Nous sommes à Paris, gare du Nord.",
+   "L’enquêteur est lourd, patient, et aime les poêles bien chauds.",
+   "C’est le début officiel du commissaire Maigret."
+  ]
+ },
+ {
+  "t": "Du rififi chez les hommes",
+  "a": "Jules Dassin, 1955",
+  "x": [
+   "Rififi"
+  ],
+  "i": [
+   "Quatre hommes préparent un casse.",
+   "La cible : une bijouterie parisienne.",
+   "On passe par le plafond, avec un parapluie.",
+   "Une demi-heure de film sans un mot.",
+   "Le titre vient d’un roman d’Auguste Le Breton."
+  ]
+ },
+ {
+  "t": "Le Samouraï",
+  "a": "Jean-Pierre Melville, 1967",
+  "x": [
+   "Le Samourai"
+  ],
+  "i": [
+   "Il vit seul, avec un oiseau en cage.",
+   "Il prépare ses alibis avec soin.",
+   "Une pianiste l’a vu et ne dit rien.",
+   "La police le suit dans le métro parisien.",
+   "Alain Delon ajuste son chapeau."
+  ]
+ },
+ {
+  "t": "Garde à vue",
+  "a": "Claude Miller, 1981",
+  "x": [],
+  "i": [
+   "Un notaire, un soir de réveillon.",
+   "Deux fillettes ont été tuées.",
+   "Presque tout se joue dans un bureau de police.",
+   "Romy Schneider vient parler à l’inspecteur.",
+   "Lino Ventura interroge Michel Serrault."
+  ]
+ },
+ {
+  "t": "Shutter Island",
+  "a": "Dennis Lehane, 2003",
+  "x": [],
+  "i": [
+   "Deux marshals prennent un bateau.",
+   "Une patiente a disparu d’une chambre fermée.",
+   "1954, au large de Boston.",
+   "Une tempête coupe l’endroit du monde.",
+   "Martin Scorsese l’a filmé avec Leonardo DiCaprio."
+  ]
+ },
+ {
+  "t": "Les Diaboliques",
+  "a": "Henri-Georges Clouzot, 1955",
+  "x": [],
+  "i": [
+   "Une pension de garçons, un directeur odieux.",
+   "Sa femme et sa maîtresse s’entendent plutôt bien.",
+   "Le corps n’est plus dans la piscine.",
+   "Une baignoire, la nuit.",
+   "À la fin, un carton demande de ne rien raconter."
+  ]
+ },
+ {
+  "t": "Psychose",
+  "a": "Alfred Hitchcock, 1960",
+  "x": [
+   "Psycho"
+  ],
+  "i": [
+   "Une secrétaire part avec l’argent.",
+   "Elle s’arrête pour la nuit, à cause de la pluie.",
+   "Le propriétaire empaille des oiseaux.",
+   "L’actrice principale disparaît avant la moitié du film.",
+   "Une douche."
+  ]
+ },
+ {
+  "t": "Témoin à charge",
+  "a": "Billy Wilder, 1957",
+  "x": [
+   "Witness for the Prosecution"
+  ],
+  "i": [
+   "L’avocat sort de l’hôpital et n’a plus droit au cigare.",
+   "Une veuve a légué sa fortune au mauvais moment.",
+   "Nous sommes à l’Old Bailey, à Londres.",
+   "L’épouse de l’accusé témoigne contre lui.",
+   "Marlene Dietrich et Charles Laughton."
+  ]
+ },
+ {
+  "t": "Le facteur sonne toujours deux fois",
+  "a": "James M. Cain, 1934",
+  "x": [],
+  "i": [
+   "Un vagabond s’arrête dans une gargote au bord de la route.",
+   "La patronne s’ennuie avec son mari.",
+   "La première tentative échoue, à cause d’un chat.",
+   "Camus disait s’en être inspiré pour L’Étranger.",
+   "Aucun employé des postes dans l’histoire, malgré le titre."
+  ]
+ },
+ {
+  "t": "Laura",
+  "a": "Otto Preminger, 1944",
+  "x": [],
+  "i": [
+   "L’inspecteur tombe amoureux d’un portrait.",
+   "La victime a été défigurée.",
+   "Un chroniqueur mondain tape à la machine dans son bain.",
+   "La morte rentre chez elle.",
+   "Gene Tierney joue le rôle-titre."
+  ]
+ },
+ {
+  "t": "M le maudit",
+  "a": "Fritz Lang, 1931",
+  "x": [
+   "M"
+  ],
+  "i": [
+   "Un homme siffle toujours le même air.",
+   "Une ville entière a peur pour ses enfants.",
+   "La pègre mène sa propre enquête.",
+   "Une lettre à la craie dans le dos.",
+   "Peter Lorre tient le rôle."
+  ]
+ },
+ {
+  "t": "Le Parrain",
+  "a": "Mario Puzo, 1969",
+  "x": [
+   "The Godfather"
+  ],
+  "i": [
+   "Ça commence par un mariage.",
+   "Ce jour-là, on ne refuse pas un service.",
+   "Un producteur se réveille en mauvaise compagnie.",
+   "Le plus jeune fils ne voulait pas en être.",
+   "La famille s’appelle Corleone."
+  ]
+ },
+ {
+  "t": "Le Septième Juré",
+  "a": "Georges Lautner, 1962",
+  "x": [
+   "Le 7e juré"
+  ],
+  "i": [
+   "Un pharmacien respecté tue une jeune femme.",
+   "Un autre est accusé à sa place.",
+   "Un tirage au sort tombe très mal.",
+   "Le vrai coupable siège au procès.",
+   "Bernard Blier tient le rôle principal."
+  ]
+ },
+ {
+  "t": "Anatomie d’une chute",
+  "a": "Justine Triet, 2023",
+  "x": [],
+  "i": [
+   "La musique est beaucoup trop forte.",
+   "Un homme est retrouvé dans la neige.",
+   "Accident, suicide, ou autre chose.",
+   "Le témoin clé est un enfant malvoyant.",
+   "Palme d’or à Cannes en 2023."
+  ]
+ },
+ {
+  "t": "Touchez pas au grisbi",
+  "a": "Albert Simonin, 1953",
+  "x": [
+   "Grisbi"
+  ],
+  "i": [
+   "Un truand veut se ranger.",
+   "Il reste un dernier magot à écouler.",
+   "Son ami Riton parle trop à une danseuse.",
+   "L’argot y est si dense que le livre a son glossaire.",
+   "Jean Gabin y joue Max le Menteur."
+  ]
+ },
+ {
+  "t": "Chinatown",
+  "a": "Roman Polanski, 1974",
+  "x": [],
+  "i": [
+   "Un détective spécialisé dans les adultères.",
+   "Il se fait entailler le nez.",
+   "Tout tourne autour de l’eau.",
+   "Los Angeles, les années trente.",
+   "La dernière réplique donne le titre."
+  ]
+ },
+ {
+  "t": "Le Silence des agneaux",
+  "a": "Thomas Harris, 1988",
+  "x": [],
+  "i": [
+   "Une stagiaire interroge un prisonnier très cultivé.",
+   "Un insecte est retrouvé dans une gorge.",
+   "« Quid pro quo. »",
+   "Une sénatrice cherche sa fille.",
+   "Clarice Starling face à Hannibal Lecter."
+  ]
+ },
+ {
+  "t": "Fantômas",
+  "a": "Pierre Souvestre et Marcel Allain, 1911",
+  "x": [
+   "Fantomas"
+  ],
+  "i": [
+   "Personne ne connaît son visage.",
+   "Il sème la terreur dans Paris.",
+   "Un journaliste et un policier lui courent après.",
+   "Les volumes sortaient au rythme d’un par mois.",
+   "Ses poursuivants s’appellent Juve et Fandor."
+  ]
+ },
+ {
+  "t": "Le Faucon maltais",
+  "a": "Dashiell Hammett, 1930",
+  "x": [],
+  "i": [
+   "Une cliente ment sur son nom.",
+   "L’associé du détective est abattu dès la première nuit.",
+   "Nous sommes à San Francisco.",
+   "Tout le monde court après une statuette noire.",
+   "Le détective s’appelle Sam Spade."
+  ]
+ },
+ {
+  "t": "L’Étranger",
+  "a": "Albert Camus, 1942",
+  "x": [
+   "Etranger"
+  ],
+  "i": [
+   "Tout commence par un enterrement.",
+   "Un homme tue à cause du soleil, dit-il.",
+   "Au procès, on lui reproche surtout de ne pas avoir pleuré.",
+   "Nous sommes à Alger.",
+   "Le narrateur s’appelle Meursault."
+  ]
+ },
+ {
+  "t": "Le Crime de l’Orient-Express",
+  "a": "Agatha Christie, 1934",
+  "x": [
+   "Orient Express"
+  ],
+  "i": [
+   "La neige bloque tout.",
+   "La victime a reçu douze coups de couteau.",
+   "L’affaire renvoie à l’enlèvement d’une enfant, en Amérique.",
+   "Tous les suspects dorment dans la même voiture.",
+   "Hercule Poirot a deux solutions à proposer."
+  ]
+ },
+ {
+  "t": "Seven",
+  "a": "David Fincher, 1995",
+  "x": [
+   "Se7en"
+  ],
+  "i": [
+   "Il pleut presque tout le temps.",
+   "Un policier est à quelques jours de la retraite.",
+   "Le coupable emprunte beaucoup de livres à la bibliothèque.",
+   "Chaque meurtre illustre un péché.",
+   "Tout finit avec un carton livré en plein désert."
+  ]
+ },
+ {
+  "t": "Quai des Orfèvres",
+  "a": "Henri-Georges Clouzot, 1947",
+  "x": [],
+  "i": [
+   "Une chanteuse est trop aimable avec un vieux monsieur riche.",
+   "Son mari jaloux arrive armé.",
+   "L’homme est déjà mort.",
+   "L’inspecteur élève seul un petit garçon.",
+   "Louis Jouvet mène l’enquête."
+  ]
+ },
+ {
+  "t": "Les Apparences",
+  "a": "Gillian Flynn, 2012",
+  "x": [
+   "Gone Girl"
+  ],
+  "i": [
+   "Un couple fête ses cinq ans de mariage.",
+   "Elle tenait un journal.",
+   "Lui sourit au mauvais moment devant les caméras.",
+   "Une ville du Missouri se retourne contre le mari.",
+   "La femme s’appelle Amy."
+  ]
+ },
+ {
+  "t": "Le Dahlia noir",
+  "a": "James Ellroy, 1987",
+  "x": [
+   "The Black Dahlia"
+  ],
+  "i": [
+   "Deux policiers, anciens boxeurs.",
+   "Los Angeles, janvier 1947.",
+   "La victime rêvait de cinéma.",
+   "L’affaire est vraie, et jamais résolue.",
+   "C’est le premier volume d’un quatuor."
+  ]
+ },
+ {
+  "t": "Les hommes qui n’aimaient pas les femmes",
+  "a": "Stieg Larsson, 2005",
+  "x": [
+   "Millénium",
+   "Millenium"
+  ],
+  "i": [
+   "Chaque année, un vieil homme reçoit une fleur sous verre.",
+   "Une jeune fille a disparu d’une île, des décennies plus tôt.",
+   "Le journaliste vient de perdre un procès.",
+   "L’enquêtrice a un dragon dans le dos.",
+   "Mikael Blomkvist et Lisbeth Salander."
+  ]
+ },
+ {
+  "t": "Le Mystère de la chambre jaune",
+  "a": "Gaston Leroux, 1907",
+  "x": [
+   "Chambre jaune"
+  ],
+  "i": [
+   "Une porte fermée de l’intérieur, une jeune femme blessée.",
+   "L’agresseur s’est volatilisé.",
+   "L’enquêteur est un très jeune reporter.",
+   "La scène se passe au château du Glandier.",
+   "Il s’appelle Rouletabille."
+  ]
+ },
+ {
+  "t": "Crime et Châtiment",
+  "a": "Fiodor Dostoïevski, 1866",
+  "x": [],
+  "i": [
+   "Un étudiant pauvre a une théorie.",
+   "L’arme est une hache.",
+   "La victime prêtait sur gages.",
+   "Le juge d’instruction s’appelle Porphyre.",
+   "Le coupable s’appelle Raskolnikov."
+  ]
+ },
+ {
+  "t": "Le Meurtre de Roger Ackroyd",
+  "a": "Agatha Christie, 1926",
+  "x": [
+   "Roger Ackroyd"
+  ],
+  "i": [
+   "Un village anglais, un homme riche poignardé.",
+   "Le détective voulait prendre sa retraite et cultiver des courges.",
+   "C’est le médecin du village qui raconte.",
+   "La solution a fait scandale à la sortie.",
+   "Pierre Bayard a écrit un essai pour rouvrir l’enquête."
+  ]
+ },
+ {
+  "t": "Usual Suspects",
+  "a": "Bryan Singer, 1995",
+  "x": [
+   "The Usual Suspects"
+  ],
+  "i": [
+   "Un bateau brûle dans un port.",
+   "Cinq hommes alignés contre un mur.",
+   "Un boiteux raconte tout à un douanier.",
+   "Une tasse tombe.",
+   "Qui est Keyser Söze ?"
+  ]
+ },
+ {
+  "t": "De sang-froid",
+  "a": "Truman Capote, 1966",
+  "x": [
+   "In Cold Blood"
+  ],
+  "i": [
+   "Quatre morts dans une ferme, presque pour rien.",
+   "Le Kansas, novembre 1959.",
+   "L’auteur a enquêté sur place avec une amie d’enfance, romancière elle aussi.",
+   "Les deux tueurs s’appellent Dick et Perry.",
+   "L’auteur parlait de « roman de non-fiction »."
+  ]
+ }
+]

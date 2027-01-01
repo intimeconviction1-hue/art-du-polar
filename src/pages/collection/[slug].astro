@@ -1,0 +1,28 @@
+---
+import Base from '../../layouts/Base.astro';
+import Couverture from '../../components/Couverture.astro';
+import articles from '../../data/articles.json';
+import { PALETTES } from '../../lib/scenes.js';
+import { lien, RUBRIQUES, dateFr, resumer } from '../../lib/liens.js';
+export const getStaticPaths = () => articles.map((a) => ({ params: { slug: a.slug }, props: { a } }));
+const { a } = Astro.props, p = PALETTES[a.palette];
+const voisins = [...articles.filter((b) => b.rubrique === a.rubrique && b.n !== a.n), ...articles.filter((b) => b.rubrique !== a.rubrique)].slice(0, 4);
+---
+<Base titre={`${a.titre} | L’Art du Polar`} description={resumer(a.extrait)} type="article" date={a.date} image={a.image ? `/couv/${a.slug}-large.webp` : '/partage.jpg'} classe="lecture">
+  <article>
+    <header class="art-tete" style={`--f:${p.f};--e:${p.encre}`}>
+      <div class="art-couv"><Couverture a={a} charge="eager" /></div>
+      <div>
+        <p class="fiche-date">Numéro {a.n}, <a href={lien(`/collection/?rayon=${a.rubrique}`)}>{RUBRIQUES[a.rubrique]}</a></p>
+        <h1>{a.titre}</h1>
+        <p class="art-info">Par David Castel, le {dateFr(a.date)}. {Math.max(1, Math.round(a.mots / 220))} min de lecture.</p>
+      </div>
+    </header>
+    <div class="texte" set:html={a.html.replace(/<a href="http/g, '<a target="_blank" rel="noopener" href="http')} />
+    {a.videos.map((v) => <div class="video"><button type="button" data-v={v}><span>Voir la vidéo</span><small>Elle s’ouvre ici, depuis YouTube.</small></button></div>)}
+  </article>
+  <aside class="suite"><h2>Sur la même étagère</h2><ul class="grille courte">{voisins.map((b) => <li><a class="livre" href={lien(`/collection/${b.slug}/`)}><Couverture a={b} /><span class="livre-legende">{b.titre}</span></a></li>)}</ul></aside>
+  <script>
+    document.querySelectorAll<HTMLButtonElement>('.video button').forEach((b) => b.addEventListener('click', () => { const f = document.createElement('iframe'); f.src = `https://www.youtube-nocookie.com/embed/${b.dataset.v}?autoplay=1`; f.title = 'Vidéo'; f.allow = 'autoplay; encrypted-media; picture-in-picture; fullscreen'; b.replaceWith(f); }));
+  </script>
+</Base>

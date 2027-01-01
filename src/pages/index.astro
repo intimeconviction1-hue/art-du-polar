@@ -1,0 +1,135 @@
+---
+import Base from '../layouts/Base.astro';
+import Couverture from '../components/Couverture.astro';
+import articles from '../data/articles.json';
+import affaires from '../data/affaires.json';
+import machine from '../data/machine.json';
+import pistes from '../data/fichier.json';
+import { PALETTES, SCENES } from '../lib/scenes.js';
+import { lien, RUBRIQUES, TIROIRS, dateFr } from '../lib/liens.js';
+const [une, ...reste] = articles;
+const colonnes = Array.from({ length: 15 }, (_, i) => articles.slice(i * 3, i * 3 + 3));
+const rubriques = Object.entries(RUBRIQUES).filter(([k]) => articles.some((a) => a.rubrique === k));
+const compte = pistes.reduce((c, p) => ({ ...c, [p.c]: (c[p.c] || 0) + 1 }), {});
+const svg = (s, p) => `<svg viewBox="0 0 100 128" preserveAspectRatio="xMidYMid slice" aria-hidden="true">${SCENES[s](p)}</svg>`;
+const pal = Object.values(PALETTES);
+const donneesMachine = { ...machine, palettes: pal.map(({ f, encre }) => ({ f, encre })), scenes: ['balance', 'barreaux', 'ville', 'serrure', 'foret', 'voiture', 'oeil', 'fiole', 'marionnette', 'dossier', 'mer', 'spirale', 'route', 'faucon'].map((s) => pal.map((p) => svg(s, p))) };
+const json = (d) => JSON.stringify(d).replace(/</g, '\\u003c');
+---
+<Base titre="L’Art du Polar : romans noirs, films de procès et vrais crimes" description="Une rue, la nuit. Des indices partout, un seul point de vue. 45 chroniques de polars, une affaire à résoudre chaque jour et 999 pistes à remonter." classe="accueil">
+  <section class="rue" id="rue">
+    <div class="rue-cadre">
+      <canvas aria-hidden="true"></canvas>
+      <h1 class="rue-titre"><span>L’Art du</span> <span>Polar</span></h1>
+      <p class="replique" aria-hidden="true"></p>
+      <div class="rue-bas">
+        <p class="rue-accroche">Des indices partout.<br />Un seul point de vue.</p>
+        <a class="bouton bt-porte" href="#une">Pousser la porte</a>
+      </div>
+      <div class="rue-outils">
+        <button type="button" class="discret bt-son" aria-pressed="false"><span>Mettre le son</span></button>
+        <button type="button" class="discret bt-passer">Passer l’intro</button>
+      </div>
+      <div class="rue-voile" aria-hidden="true"></div>
+    </div>
+  </section>
+
+  <section class="une" id="une" tabindex="-1">
+    <div class="une-texte">
+      <p class="fiche-date">Numéro {une.n}, {dateFr(une.date)}</p>
+      <h2>{une.titre}</h2>
+      <p class="chapo">{une.extrait}</p>
+      <a class="bouton sombre" href={lien(`/collection/${une.slug}/`)}>Lire la chronique</a>
+    </div>
+    <a class="une-livre" href={lien(`/collection/${une.slug}/`)} tabindex="-1" aria-hidden="true"><span class="volume"><Couverture a={une} charge="eager" /></span></a>
+    <ul class="une-suite">
+      {reste.slice(0, 3).map((a) => <li><a href={lien(`/collection/${a.slug}/`)}><strong>{a.couv}</strong><span>{a.auteur}</span></a></li>)}
+    </ul>
+  </section>
+
+  <section class="kiosque" id="tourniquet">
+    <div class="kiosque-tete">
+      <h2>Le tourniquet</h2>
+      <p>{articles.length} chroniques, rangées comme au kiosque de la gare. Faites tourner, prenez-en une.</p>
+    </div>
+    <div class="filtres filtres-tq" role="group" aria-label="Filtrer par rubrique">
+      <button type="button" data-r="" aria-pressed="true">Tout</button>
+      {rubriques.map(([k, n]) => <button type="button" data-r={k} aria-pressed="false">{n}</button>)}
+    </div>
+    <div class="tourniquet">
+      <div class="axe">
+        {colonnes.map((c, i) => (
+          <div class="colonne" style={`--i:${i}`}>
+            {c.map((a) => <a class="livre" data-r={a.rubrique} href={lien(`/collection/${a.slug}/`)} aria-label={`${a.couv}, ${a.auteur}`}><Couverture a={a} /></a>)}
+          </div>
+        ))}
+        <div class="plateau haut"></div><div class="plateau bas"></div>
+      </div>
+    </div>
+    <div class="kiosque-pied">
+      <button type="button" class="rond" data-sens="-1" aria-label="Tourner vers la gauche">←</button>
+      <a class="bouton" href={lien('/collection/')}>Voir toute la collection</a>
+      <button type="button" class="rond" data-sens="1" aria-label="Tourner vers la droite">→</button>
+    </div>
+  </section>
+
+  <section class="affaire" id="affaire">
+    <div class="aff-tete">
+      <h2>L’affaire du jour</h2>
+      <p>Un polar se cache derrière ces cinq indices. Roman ou film. Trouvez-le avant le dernier.</p>
+      <p class="aff-no"></p>
+    </div>
+    <ol class="indices">
+      {[1, 2, 3, 4, 5].map((n) => <li class="indice"><span>Indice {n}</span><p></p></li>)}
+    </ol>
+    <div class="aff-action">
+      <form autocomplete="off">
+        <label for="reponse">Votre réponse</label>
+        <div class="aff-ligne"><input id="reponse" type="text" list="titres" placeholder="Un titre de livre ou de film" /><button class="bouton sombre" type="submit">Accuser</button></div>
+        <button type="button" class="lien bt-indice">Un autre indice</button>
+      </form>
+      <p class="aff-msg" role="status"></p>
+      <div class="aff-fin" hidden>
+        <p class="tampon"></p><p class="aff-rep"></p><p class="aff-score"></p>
+        <div class="aff-ligne"><button type="button" class="bouton sombre bt-autre">Une autre affaire</button><button type="button" class="lien bt-partage">Copier mon résultat</button></div>
+      </div>
+    </div>
+    <datalist id="titres">{affaires.map((a) => a.t).sort((a, b) => a.localeCompare(b, 'fr')).map((t) => <option value={t} />)}</datalist>
+  </section>
+
+  <section class="machine" id="machine">
+    <div class="mac-tete">
+      <h2>La machine à titres</h2>
+      <p>Le roman de gare que personne n’a osé écrire. {(machine.a.length * machine.b.length * machine.c.length).toLocaleString('fr-FR')} titres possibles, et pas un de sérieux.</p>
+    </div>
+    <div class="mac-corps">
+      <div class="rouleaux">
+        {[0, 1, 2].map((i) => <div class="rouleau-rang"><div class="rouleau"><div class="bande"></div></div><button type="button" class="garder" aria-pressed="false" aria-label={`Garder ce morceau (${['sujet', 'verbe', 'fin'][i]})`}>Garder</button></div>)}
+      </div>
+      <p class="mac-lu sr" role="status"></p>
+      <div class="mac-boutons">
+        <button type="button" class="bouton jaune bt-tirer">Tirer un titre</button>
+        <button type="button" class="lien bt-image">Télécharger la couverture</button>
+        <button type="button" class="lien bt-copier">Copier le titre</button>
+      </div>
+    </div>
+    <div class="mac-scene"><span class="couv mac-couv"><span class="couv-art"></span><span class="couv-no"></span><span class="couv-bas"><span class="couv-titre"></span><span class="couv-auteur"></span></span></span></div>
+  </section>
+
+  <section class="archives" id="archives">
+    <div class="arch-tete">
+      <h2>{pistes.length} pistes</h2>
+      <p>Articles, podcasts, études, listes : des années de lectures gardées et triées par David Castel. Ouvrez un tiroir.</p>
+      <button type="button" class="bouton jaune bt-piste" data-src={lien('/pistes.json')}>Tirer une fiche au hasard</button>
+      <div class="piste" hidden role="status"><a href="#archives" target="_blank" rel="noopener"></a><span class="piste-src"></span></div>
+    </div>
+    <ul class="meuble">
+      {Object.entries(TIROIRS).filter(([k]) => compte[k]).map(([k, n]) => <li><a class="tiroir" href={lien(`/fichier/?tiroir=${k}`)}><span class="etiquette">{n}</span><span class="nb">{compte[k]}</span></a></li>)}
+      <li><a class="tiroir tout" href={lien('/fichier/')}><span class="etiquette">Chercher dans tout le meuble</span></a></li>
+    </ul>
+  </section>
+
+  <script type="application/json" id="donnees-affaires" set:html={json(affaires)} />
+  <script type="application/json" id="donnees-machine" set:html={json(donneesMachine)} />
+  <script>import '../scripts/accueil.js';</script>
+</Base>

@@ -1,0 +1,22 @@
+---
+import Base from '../../layouts/Base.astro';
+import Couverture from '../../components/Couverture.astro';
+import articles from '../../data/articles.json';
+import { lien, RUBRIQUES } from '../../lib/liens.js';
+---
+<Base titre="La collection : les 45 chroniques | L’Art du Polar" description="Toutes les chroniques de L’Art du Polar, de la Série noire aux polars islandais, du film de procès au vrai crime.">
+  <section class="page-tete"><h1>La collection</h1><p>Du numéro {articles[0].n} au numéro 1. Choisissez un rayon, ou fiez-vous à la couverture. Pour une fois, on a le droit.</p></section>
+  <div class="filtres filtres-col" role="group" aria-label="Filtrer par rubrique">
+    <button type="button" data-r="" aria-pressed="true">Tout <i>{articles.length}</i></button>
+    {Object.entries(RUBRIQUES).map(([k, n]) => <button type="button" data-r={k} aria-pressed="false">{n} <i>{articles.filter((a) => a.rubrique === k).length}</i></button>)}
+  </div>
+  <ul class="grille">
+    {articles.map((a) => <li data-r={a.rubrique}><a class="livre" href={lien(`/collection/${a.slug}/`)}><Couverture a={a} /><span class="livre-legende">{a.titre}</span></a></li>)}
+  </ul>
+  <script>
+    const bts = [...document.querySelectorAll('.filtres-col button')], lis = [...document.querySelectorAll('.grille li')];
+    const choisir = (r) => { const f = () => { bts.forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.r === r))); lis.forEach((l) => { l.hidden = !!r && l.dataset.r !== r; }); }; document.startViewTransition && !matchMedia('(prefers-reduced-motion: reduce)').matches ? document.startViewTransition(f) : f(); };
+    bts.forEach((b) => b.addEventListener('click', () => { choisir(b.dataset.r); history.replaceState(null, '', b.dataset.r ? `?rayon=${b.dataset.r}` : location.pathname); }));
+    const r = new URLSearchParams(location.search).get('rayon'); if (r && bts.some((b) => b.dataset.r === r)) choisir(r);
+  </script>
+</Base>
