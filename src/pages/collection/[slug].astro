@@ -6,6 +6,10 @@ import { PALETTES } from '../../lib/scenes.js';
 import { lien, RUBRIQUES, dateFr, resumer } from '../../lib/liens.js';
 export const getStaticPaths = () => articles.map((a) => ({ params: { slug: a.slug }, props: { a } }));
 const { a } = Astro.props, p = PALETTES[a.palette];
+// Les vraies couvertures des livres critiqués se glissent juste avant le paragraphe qui en parle.
+const figure = (l) => `<figure class="vrai-livre"><img src="${lien(`/livres/${l.img}.webp`)}" alt="Couverture : ${l.titre}" width="${l.l}" height="${l.h}" loading="lazy" decoding="async"><figcaption>${l.editeur}</figcaption></figure>`;
+const livres = a.livres ?? [];
+const texte = a.html.split('\n').map((t, i) => livres.filter((l) => l.avant === i).map(figure).join('') + t).join('\n').replace(/<a href="http/g, '<a target="_blank" rel="noopener" href="http');
 const voisins = [...articles.filter((b) => b.rubrique === a.rubrique && b.n !== a.n), ...articles.filter((b) => b.rubrique !== a.rubrique)].slice(0, 4);
 ---
 <Base titre={`${a.titre} | L’Art du Polar`} description={resumer(a.extrait)} type="article" date={a.date} image={a.image ? `/couv/${a.slug}-large.webp` : '/partage.jpg'} classe="lecture">
@@ -18,7 +22,7 @@ const voisins = [...articles.filter((b) => b.rubrique === a.rubrique && b.n !== 
         <p class="art-info">Par David Castel, le {dateFr(a.date)}. {Math.max(1, Math.round(a.mots / 220))} min de lecture.</p>
       </div>
     </header>
-    <div class="texte" set:html={a.html.replace(/<a href="http/g, '<a target="_blank" rel="noopener" href="http')} />
+    <div class:list={['texte', { 'plusieurs-livres': livres.length > 1 }]} set:html={texte} />
     {a.videos.map((v) => <div class="video"><button type="button" data-v={v}><span>Voir la vidéo</span><small>Elle s’ouvre ici, depuis YouTube.</small></button></div>)}
   </article>
   <aside class="suite"><h2>Sur la même étagère</h2><ul class="grille courte">{voisins.map((b) => <li><a class="livre" href={lien(`/collection/${b.slug}/`)}><Couverture a={b} /><span class="livre-legende">{b.titre}</span></a></li>)}</ul></aside>
