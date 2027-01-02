@@ -9,7 +9,7 @@ import '@fontsource/tilt-neon/latin-400.css';
 import '../styles/site.css';
 import { lien } from '../lib/liens.js';
 import pistes from '../data/fichier.json';
-const { titre, description, image = '/partage.jpg', classe = '', type = 'website', date } = Astro.props;
+const { titre, description, image = '/partage.jpg', classe = '', type = 'website', date, perdue = false } = Astro.props;
 const url = new URL(Astro.url.pathname, Astro.site), img = new URL(lien(image), Astro.site);
 ---
 <!doctype html>
@@ -19,7 +19,7 @@ const url = new URL(Astro.url.pathname, Astro.site), img = new URL(lien(image), 
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>{titre}</title>
     <meta name="description" content={description} />
-    <link rel="canonical" href={url} />
+    {perdue ? <meta name="robots" content="noindex" /> : <link rel="canonical" href={url} />}
     <meta property="og:type" content={type} /><meta property="og:site_name" content="L’Art du Polar" /><meta property="og:locale" content="fr_FR" />
     <meta property="og:title" content={titre} /><meta property="og:description" content={description} /><meta property="og:url" content={url} /><meta property="og:image" content={img} />
     <meta name="twitter:card" content="summary_large_image" />
