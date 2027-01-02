@@ -104,10 +104,10 @@ button { cursor: pointer; }
 .filtres button:hover { border-color: var(--jaune); }
 .filtres button[aria-pressed='true'] { background: var(--jaune); border-color: var(--jaune); color: var(--nuit); }
 .filtres i { font-style: normal; opacity: .65; }
-.tourniquet { --l: clamp(118px, 12.4vw, 186px); --R: calc(var(--l) * 2.68); height: calc(var(--l) * 5.55); margin-top: 10px; perspective: 1500px; perspective-origin: 50% 38%; cursor: grab; touch-action: pan-y; user-select: none; }
+.tourniquet { --l: clamp(118px, 12.4vw, 186px); --R: calc(var(--l) * .1787 * var(--nb)); height: calc(var(--l) * 5.55); margin-top: 10px; perspective: 1500px; perspective-origin: 50% 38%; cursor: grab; touch-action: pan-y; user-select: none; }
 .tourniquet:active { cursor: grabbing; }
 .axe { position: relative; width: 0; height: 100%; margin: 0 auto; transform-style: preserve-3d; transform: translateZ(calc(var(--R) * -.55)) rotateX(-4deg) rotateY(var(--r, 0deg)); }
-.colonne { position: absolute; top: calc(var(--l) * .3); left: calc(var(--l) / -2); width: var(--l); display: grid; gap: calc(var(--l) * .07); transform-style: preserve-3d; transform: rotateY(calc(var(--i) * 24deg)) translateZ(var(--R)); }
+.colonne { position: absolute; top: calc(var(--l) * .3); left: calc(var(--l) / -2); width: var(--l); display: grid; gap: calc(var(--l) * .07); transform-style: preserve-3d; transform: rotateY(calc(var(--i) * 360deg / var(--nb))) translateZ(var(--R)); }
 .livre { display: block; text-decoration: none; }
 .tourniquet .livre { position: relative; transition: transform .35s var(--doux), opacity .3s; }
 .tourniquet .couv { box-shadow: 0 8px 18px rgba(0, 0, 0, .45); }

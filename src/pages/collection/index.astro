@@ -4,7 +4,7 @@ import Couverture from '../../components/Couverture.astro';
 import articles from '../../data/articles.json';
 import { lien, RUBRIQUES } from '../../lib/liens.js';
 ---
-<Base titre="La collection : les 45 chroniques | L’Art du Polar" description="Toutes les chroniques de L’Art du Polar, de la Série noire aux polars islandais, du film de procès au vrai crime.">
+<Base titre={`La collection : les ${articles.length} chroniques | L’Art du Polar`} description="Toutes les chroniques de L’Art du Polar, de la Série noire aux polars islandais, du film de procès au vrai crime.">
   <section class="page-tete"><h1>La collection</h1><p>Du numéro {articles[0].n} au numéro 1. Choisissez un rayon, ou fiez-vous à la couverture. Pour une fois, on a le droit.</p></section>
   <div class="filtres filtres-col" role="group" aria-label="Filtrer par rubrique">
     <button type="button" data-r="" aria-pressed="true">Tout <i>{articles.length}</i></button>

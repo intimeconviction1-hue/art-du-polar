@@ -7,7 +7,7 @@ Des indices partout. Un seul point de vue.
 Le site de David Castel sur les romans noirs, les films de procès et les vrais crimes.
 
 - **L’intro** : on tombe des toits de Paris, les lettres du titre flottent en désordre dans la rue, puis s’alignent. Elles ne forment un mot que depuis un seul endroit.
-- **Le tourniquet** : 45 chroniques rangées comme au kiosque de la gare.
+- **Le tourniquet** : toutes les chroniques, rangées comme au kiosque de la gare.
 - **L’affaire du jour** : un polar à deviner en cinq indices, un nouveau chaque jour.
 - **La machine à titres** : 13 824 romans de gare que personne n’a osé écrire.
 - **Le fichier** : 999 pistes de lecture, triées en 19 tiroirs.
